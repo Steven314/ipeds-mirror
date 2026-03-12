@@ -52,4 +52,24 @@ Each file within the `R` directory contains only functions which are called by `
 
 The `main.R` file loads the libraries, opens the DuckDB file, sources the files within `R`, and calls their functions.
 
-I've built this with some attempts at optimizing for speed, but I'm sure the process could be way faster.
+The result is a database file, `mirror.duckdb`, which contains each table with all the years concatenated.
+So for instance, the `HD` table will have all years and columns with an additional identifier of `year`.
+The table names have the year portion of their name removed so the `C2020A` table is part of the `C_A` table.
+The metadata is found in the `tables`, `variables`, and `value_sets` tables.
+
+> I've built this with some attempts at optimizing for speed, but I'm sure the process could be way faster.
+
+## Similar Projects
+
+(I haven't tried these projects. They are just what I found was a search on GitHub.)
+
+- [`paulgp/ipeds-database`](https://github.com/paulgp/ipeds-database)
+  - Python, DuckDB
+- [`stanislavzza/IPEDSR`](https://github.com/stanislavzza/IPEDSR)
+  - R package, DuckDB
+  - Seems to have the same general idea with a very different approach and different goals.
+- [`jbryer/ipeds`](https://github.com/jbryer/ipeds)
+  - R package, last updated in 2023
+- [`{IPEDSuploadable}`](https://alisonlanski.github.io/IPEDSuploadables/) looks cool but is for submitting data to IPEDS, so a different objective.
+- There are others that haven't been updated in many years or seem like a one-off data project.
+  - [GitHub Search](https://github.com/search?q=ipeds&type=repositories)
