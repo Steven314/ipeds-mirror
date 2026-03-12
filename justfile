@@ -1,0 +1,2 @@
+process:
+    Rscript main.R
